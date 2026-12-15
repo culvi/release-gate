@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Sample tool: repair cost split</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f4ef; --ink: #1f1e1c; --line: #8a857b; --key: #1f5fa8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18181b; --ink: #f1f0ee; --line: #9b978f; --key: #8cb8f0; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 24px 20px; }
+  header a, summary { display: inline-flex; align-items: center; min-height: 44px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input { font: inherit; padding: 10px 12px; min-height: 48px; width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+  button { font: inherit; min-height: 48px; padding: 0 20px; border-radius: 24px; border: 1px solid var(--key); background: var(--key); color: var(--bg); margin-top: 12px; }
+  button.quiet { background: transparent; color: var(--key); }
+  :focus-visible { outline: 3px solid var(--key); outline-offset: 2px; }
+  dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); max-width: 90vw; }
+</style>
+</head>
+<body>
+<header><a href="#main">Skip to the tool</a></header>
+<main id="main">
+  <h1>Split a repair cost</h1>
+  <form id="form">
+    <label for="amount">Repair cost, in dollars</label>
+    <input id="amount" inputmode="numeric" autocomplete="off" aria-describedby="hint">
+    <p id="hint">Like 420,000</p>
+    <button type="submit">Split it across 150 homes</button>
+  </form>
+  <p id="result" aria-live="polite"></p>
+  <button class="quiet" id="share" type="button">Share this tool</button>
+  <details><summary>How the math works</summary><p>The cost is divided evenly by the number of homes.</p></details>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Share this tool</h2>
+    <p>Copy the address bar to send it to someone.</p>
+    <button type="button" id="close">Close</button>
+  </dialog>
+</main>
+<footer><p>Sample page for release-gate.</p></footer>
+<script>
+  const out = document.getElementById('result');
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = Number(document.getElementById('amount').value.replace(/[$,\s]/g, ''));
+    out.textContent = Number.isFinite(n) && n > 0 ? `$${Math.round(n / 150).toLocaleString('en-US')} per home` : 'Enter the cost as a number, like 420,000.';
+  });
+  const dlg = document.getElementById('dialog');
+  document.getElementById('share').addEventListener('click', () => dlg.showModal());
+  document.getElementById('close').addEventListener('click', () => dlg.close());
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "release-gate",
+  "version": "1.0.0",
+  "description": "One command that checks a web page on phone, tablet and desktop, in light and dark, against WCAG 2.2 AA and the basics of Apple HIG and GOV.UK, then saves screenshots to look at.",
+  "main": "audit.js",
+  "bin": { "release-gate": "audit.js" },
+  "scripts": { "audit": "node audit.js" },
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
